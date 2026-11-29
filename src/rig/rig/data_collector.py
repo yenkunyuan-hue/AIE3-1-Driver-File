@@ -182,6 +182,7 @@ class reader(Node):
             if self.idx == 4:
                 self.idx = 0
                 self.light_on()
+                time.sleep(0.5)
                 self.motor_move()
                 self.light_status = False
                 self.motor_status = False

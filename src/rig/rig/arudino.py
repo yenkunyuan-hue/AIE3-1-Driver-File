@@ -15,17 +15,11 @@ class arduino(Node):
         self.get_logger().info("Starting Arduino Node...")
         self.declare_parameter('serial', '/dev/ttyACM0')
         self.declare_parameter('baud_rate', 9600)
-        self.declare_parameter('move_period', 1) #unit in second    
 
         serial_ad = self.get_parameter('serial').value
         baud_rate = self.get_parameter('baud_rate').value
-        move_period = self.get_parameter('move_period').value
     #------------------------------------------
         self.serial = serial.Serial(port=serial_ad, baudrate=baud_rate)
-        self.serial.reset_input_buffer()
-        time.sleep(2)
-        self.serial.write((f'S{move_period}S\n').encode())
-        self.serial.write((f'L{1100}L\n').encode())
         time.sleep(2)
         self.serial.reset_output_buffer()
         self.get_logger().info("Connect to Arduino")
@@ -68,11 +62,11 @@ class arduino(Node):
             if text.startswith('M'):
                 self.motor_status.publish(Int8(data=1))      # <-- publish
                 self.get_logger().info(f'motor done')
-                self.serial.write('R'.encode())
+                self.serial.write('R\n'.encode())
             elif text.startswith('L'):
                 self.light_status.publish(Int8(data=1))
                 self.get_logger().info(f'light done')
-                self.serial.write('R'.encode())
+                self.serial.write('R\n'.encode())
 def main():
     rclpy.init()
     node = arduino()
