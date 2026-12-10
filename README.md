@@ -4,6 +4,21 @@ ROS 2 workspace for an underwater data-collection rig. It records time-matched s
 
 Each sample contains one camera frame, one sonar point cloud (raw and rendered) and the latest environmental readings, so the dataset can be used for camera–sonar fusion under known turbidity and light conditions.
 
+## Code sources
+
+Only the `src/rig` package is written for this project. Everything under `src/external/` is third-party code, copied into this repository unchanged in purpose so that the workspace builds in one step. All credit for those packages goes to their original authors, and each keeps its own licence.
+
+| Folder | Source | Authors / maintainers | Licence |
+|---|---|---|---|
+| `external/oculus_sonar_driver` | [AAU-Underwater-Robot-Lab/oculus_sonar_driver](https://github.com/AAU-Underwater-Robot-Lab/oculus_sonar_driver), a fork of the APL Ocean Engineering driver | Aaron Marburg (APL-UW), Christian Mai (AAU) | BSD |
+| `external/liboculus` | [AAU-Underwater-Robot-Lab/liboculus](https://github.com/AAU-Underwater-Robot-Lab/liboculus), a fork of [apl-ocean-engineering/liboculus](https://github.com/apl-ocean-engineering/liboculus) | Aaron Marburg (APL-UW) | BSD |
+| `external/marine_msgs` | [apl-ocean-engineering/marine_msgs](https://github.com/apl-ocean-engineering/marine_msgs), `ros2` branch | Laura Lindzey, Roland Arsenault and others | BSD-3-Clause |
+| `external/sonar_image_proc` | Christian Mai (AAU Underwater Robot Lab, internal); a ROS 2 port of [apl-ocean-engineering/sonar_image_proc](https://github.com/apl-ocean-engineering/sonar_image_proc) | Christian Mai (AAU); original by APL-UW | LGPL-3 |
+| `external/env_sensor` | [AAU-Underwater-Robot-Lab/env_sensor](https://github.com/AAU-Underwater-Robot-Lab/env_sensor) | Christian Mai (AAU) | MIT for the AS7341 and VEML7700 packages; not declared for the others |
+| `external/blueros2_oceantool_camera` | AAU Underwater Robot Lab (internal) | AAU Underwater Robot Lab | not declared |
+
+Inside `src/rig`, two files are also derived from third-party code: `rig/sonar_pointcloud.py` and `rig/sonar_msg_metadata.py` are adapted from the point-cloud script in `sonar_image_proc` (LGPL-3).
+
 ## Hardware
 
 | Part | Device | Connection |
@@ -178,11 +193,3 @@ The first key of each YAML file must match the node name given in `launch.xml`.
 - **Metadata not stored.** The light level and actuator position of a sample are not written to the JSON; they follow from the sample number (five light levels per position).
 - **Actuator end of travel.** The sketch sets `Loop_Finish` after the last retract step but never checks it, so further `M` commands keep retracting.
 - **Clocks.** The Jetson and the Radxa have no synchronised clock, so `header.stamp` values from the environmental sensors are not comparable with the sample times.
-
-## Credits
-
-Third-party code under `src/external/` keeps its own licences:
-
-- [`liboculus`](https://github.com/apl-ocean-engineering/liboculus), `oculus_sonar_driver`, [`marine_msgs`](https://github.com/apl-ocean-engineering/marine_msgs) and [`sonar_image_proc`](https://github.com/apl-ocean-engineering/sonar_image_proc) from APL Ocean Engineering, University of Washington. `rig/sonar_pointcloud.py` is a ROS 2 port of the `sonar_pointcloud.py` script in `sonar_image_proc`.
-- [`env_sensor`](https://github.com/AAU-Underwater-Robot-Lab/env_sensor) from the AAU Underwater Robot Lab.
-- `blueros2_oceantool_camera` for the RTSP camera node.
