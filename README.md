@@ -178,18 +178,3 @@ The log should show `motor done` and `light done` from `arduino`, after which `r
 | `point_cloud_params.yaml` | `sonar_cloud` | `threshold`, `cmin`, `elev_steps`, `min_elev_deg`, `max_elev_deg`, `use_intensity` |
 
 The first key of each YAML file must match the node name given in `launch.xml`.
-
-## Known limitations
-
-- **Start-up race.** The Arduino's first `MF`/`LF` reports can be published before `reader` has been discovered. They are then lost and `reader` waits forever. Workaround: publish the two messages by hand once.
-  ```bash
-  ros2 topic pub --once /motor/stop std_msgs/msg/Int8 "{data: 1}"
-  ros2 topic pub --once /light/stop std_msgs/msg/Int8 "{data: 1}"
-  ```
-- **No empty-buffer check.** `store()` raises `IndexError` if the gate is open but no camera frame or sonar cloud has arrived, for example when the sonar is not pinging.
-- **Sample numbering restarts at `0001`** on every launch and overwrites existing folders. Copy the dataset away, or change `path`, before starting a new run.
-- **The output folder must exist.** `reader` creates the per-sample folders but not `path` itself.
-- **Hard-coded values in `data_collector.py`:** the sonar rendering assumes a 2 m range (`max_range=2`), and the light cycle assumes exactly five levels (`idx == 4`). Changing `range` or the length of `light_levels` in the YAML files requires changing these too.
-- **Metadata not stored.** The light level and actuator position of a sample are not written to the JSON; they follow from the sample number (five light levels per position).
-- **Actuator end of travel.** The sketch sets `Loop_Finish` after the last retract step but never checks it, so further `M` commands keep retracting.
-- **Clocks.** The Jetson and the Radxa have no synchronised clock, so `header.stamp` values from the environmental sensors are not comparable with the sample times.
