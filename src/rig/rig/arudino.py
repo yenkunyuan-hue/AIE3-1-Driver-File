@@ -20,13 +20,7 @@ class arduino(Node):
         baud_rate = self.get_parameter('baud_rate').value
     #------------------------------------------
         self.serial = serial.Serial(port=serial_ad, baudrate=baud_rate)
-        self.serial.dtr = False          # 拉低 DTR → UNO 复位
-        time.sleep(0.1)
-        self.serial.dtr = True
-        time.sleep(2)  
-        self.serial.reset_input_buffer()
-        self.serial.reset_output_buffer()
-        self.get_logger().info("Connect to Arduino")
+        self.get_logger().info("Connect to Arduino...")
     #------------------------------------------
         done_qos = QoSProfile(depth=1,
                       history=HistoryPolicy.KEEP_LAST,
@@ -46,6 +40,11 @@ class arduino(Node):
         # 1 means move
 
         self.create_timer(0.05, self.report)
+        self.serial = serial.Serial(port=serial_ad, baudrate=baud_rate)
+        self.serial.dtr = False          
+        time.sleep(0.1)
+        self.serial.dtr = True
+        self.get_logger().info("Connect to Arduino")
     def lumen_light(self, msg):
         b = max(0, msg.data)
         b = 1100 + 800 * b
@@ -64,7 +63,7 @@ class arduino(Node):
             #cut the first signal from the text, split by \n
             text = line.decode().strip()
             if text.startswith('M'):
-                self.motor_status.publish(Int8(data=1))      # <-- publish
+                self.motor_status.publish(Int8(data=1))   
                 self.get_logger().info(f'motor done')
                 self.serial.write('R\n'.encode())
             elif text.startswith('L'):

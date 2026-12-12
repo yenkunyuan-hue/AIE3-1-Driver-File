@@ -90,8 +90,8 @@ class reader(Node):
         self.env_dict = {name:deque(maxlen=10) for name, _, _ in env_topics}
         #------------------------------------------------------------
         #motor-light monitor
-        self.motor_status = False
-        self.light_status = False
+        self.motor_status = True
+        self.light_status = True
         self.idx = 0
         self.create_subscription(msg_type=Int8, topic='motor/stop', 
                                  callback=self.motor_monitor, qos_profile=done_qos)
@@ -137,8 +137,8 @@ class reader(Node):
             self.sonar.append([self.get_time(), npz])
 
     def camera_read(self, msg):
-        img = self.bridge.imgmsg_to_cv2(msg, desired_encoding='bgr8')
         if self.motor_status and self.light_status:
+            img = self.bridge.imgmsg_to_cv2(msg, desired_encoding='bgr8')
             self.camera.append([self.get_time(), img])
 
     def motor_monitor(self, msg):
@@ -205,5 +205,3 @@ def main():
 if __name__ == '__main__':
     main()
         
-
-
