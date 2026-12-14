@@ -10,6 +10,8 @@ Two complete, consecutive samples recorded by this rig are provided in [`example
 
 **Environmental sensor JSON excerpt ([`example_output/0046/env_0046.json`](example_output/0046/env_0046.json)):**
 
+> Note: The environmental sensor message fields and output format come directly from Christian Mai's [`AAU-Underwater-Robot-Lab/env_sensor`](https://github.com/AAU-Underwater-Robot-Lab/env_sensor) repository. We use those ROS 2 messages directly without modification—the `reader` node simply serializes each received message into JSON together with its relative timestamp.
+
 ```json
 {
   "lux": [
@@ -161,7 +163,7 @@ dataset/
     └── env_0001.json               latest reading per environmental topic, or null
 ```
 
-`<t_cam>` and `<t_son>` are seconds since the `reader` node started. Each JSON entry is a pair of that same relative time and the full ROS message. See [Example output](#example-output) at the top of this README for two complete sample folders (`0046` and `0047`) recorded by the rig.
+`<t_cam>` and `<t_son>` are seconds since the `reader` node started. Each JSON entry is a pair of that same relative time and the unmodified ROS 2 message defined by Christian Mai's [`AAU-Underwater-Robot-Lab/env_sensor`](https://github.com/AAU-Underwater-Robot-Lab/env_sensor) package, serialized directly to JSON without altering any message fields. See [Example output](#example-output) at the top of this README for two complete sample folders (`0046` and `0047`) recorded by the rig.
 
 ## Serial protocol
 
