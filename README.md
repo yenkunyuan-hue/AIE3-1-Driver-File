@@ -34,6 +34,7 @@ Inside `src/rig`, two files are also derived from third-party code: `rig/sonar_p
 ## Repository layout
 
 ```
+example_output/                   two real sample folders recorded by this rig (0046, 0047)
 src/
 ├── rig/                          this project's package
 │   ├── rig/
@@ -105,6 +106,19 @@ dataset/
 ```
 
 `<t_cam>` and `<t_son>` are seconds since the `reader` node started. Each JSON entry is a pair of that same relative time and the full ROS message.
+
+### Example output
+
+Two consecutive real samples recorded by this rig in our perception tank are included in [`example_output/0046/`](example_output/0046/) and [`example_output/0047/`](example_output/0047/) (~10 s apart across a light-level step, from 11.92 lux to 14.21 lux). When running this system, the output written to your configured dataset path will follow this exact structure and file format:
+
+- Optical camera image: [`optical_0046_459.6143567562103.png`](example_output/0046/optical_0046_459.6143567562103.png)
+- Raw sonar point cloud (`N × 4` float array): [`sonar_0046_459.98916721343994.npz`](example_output/0046/sonar_0046_459.98916721343994.npz)
+- Rendered sonar fan preview: [`sonar_0046_459.98916721343994.png`](example_output/0046/sonar_0046_459.98916721343994.png)
+- Environmental sensor readings (`lux`, `spectral`, `turbidity`, `temperature`, `conductivity`, `sound_speed`): [`env_0046.json`](example_output/0046/env_0046.json)
+
+| Optical frame (`0046`) | Sonar preview (`0046`) |
+|---|---|
+| ![Optical example 0046](example_output/0046/optical_0046_459.6143567562103.png) | ![Sonar example 0046](example_output/0046/sonar_0046_459.98916721343994.png) |
 
 ## Serial protocol
 
