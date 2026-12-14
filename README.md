@@ -4,6 +4,62 @@ ROS 2 workspace for an underwater data-collection rig. It records time-matched s
 
 Each sample contains one camera frame, one sonar point cloud (raw and rendered) and the latest environmental readings, so the dataset can be used for camera–sonar fusion under known turbidity and light conditions.
 
+## Example output
+
+Two complete, consecutive samples recorded by this rig are provided in [`example_output/0046/`](example_output/0046/) and [`example_output/0047/`](example_output/0047/) (~10 s apart across a light step from 11.92 lux to 14.21 lux). Running this workspace on the rig produces output with the same folder layout and file contents: one optical `.png`, one raw sonar `.npz` point cloud (`N × 4`), one rendered sonar `.png`, and one environmental `.json`.
+
+**Environmental sensor JSON excerpt ([`example_output/0046/env_0046.json`](example_output/0046/env_0046.json)):**
+
+```json
+{
+  "lux": [
+    459.662,
+    { "header": { "frame_id": "veml7700", "..." : "..." }, "illuminance": 11.9232, "variance": NaN }
+  ],
+  "spectral": [
+    459.671,
+    { "header": { "frame_id": "as7341", "..." : "..." }, "channel_name": ["F1_415", "...", "CLEAR", "NIR"], "raw": [26, 38, 54, "..."] }
+  ],
+  "turbidity":    [459.929, { "header": { "frame_id": "aanderaa_turbidity_link" }, "ntu": 0.07 }],
+  "temperature":  [459.931, { "header": { "frame_id": "aanderaa_turbidity_link" }, "temperature": 19.114 }],
+  "conductivity": [458.576, { "header": { "frame_id": "aanderaa_conductivity_link" }, "conductivity": 0.4184, "salinity": 0.2292 }],
+  "sound_speed":  [458.577, { "header": { "frame_id": "aanderaa_conductivity_link" }, "sound_speed": 1479.609 }]
+}
+```
+
+**Paired optical and sonar frames (`0046` & `0047`):**
+
+<table>
+  <thead>
+    <tr>
+      <th>Optical Camera (Left)</th>
+      <th>Sonar Fan Preview (Right)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center">
+        <img src="example_output/0046/optical_0046_459.6143567562103.png" height="260" alt="Optical 0046" /><br />
+        <sub><code>0046</code> — <a href="example_output/0046/optical_0046_459.6143567562103.png">optical</a> · 11.92 lux</sub>
+      </td>
+      <td align="center">
+        <img src="example_output/0046/sonar_0046_459.98916721343994.png" height="260" alt="Sonar 0046" /><br />
+        <sub><code>0046</code> — <a href="example_output/0046/sonar_0046_459.98916721343994.png">sonar png</a> · <a href="example_output/0046/sonar_0046_459.98916721343994.npz">sonar npz</a></sub>
+      </td>
+    </tr>
+    <tr>
+      <td align="center">
+        <img src="example_output/0047/optical_0047_469.61236786842346.png" height="260" alt="Optical 0047" /><br />
+        <sub><code>0047</code> — <a href="example_output/0047/optical_0047_469.61236786842346.png">optical</a> · 14.21 lux</sub>
+      </td>
+      <td align="center">
+        <img src="example_output/0047/sonar_0047_469.99103260040283.png" height="260" alt="Sonar 0047" /><br />
+        <sub><code>0047</code> — <a href="example_output/0047/sonar_0047_469.99103260040283.png">sonar png</a> · <a href="example_output/0047/sonar_0047_469.99103260040283.npz">sonar npz</a></sub>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
 ## Code sources
 
 Only the `src/rig` package is written for this project. Everything under `src/external/` is third-party code, copied into this repository unchanged in purpose so that the workspace builds in one step. All credit for those packages goes to their original authors, and each keeps its own licence.
@@ -105,20 +161,7 @@ dataset/
     └── env_0001.json               latest reading per environmental topic, or null
 ```
 
-`<t_cam>` and `<t_son>` are seconds since the `reader` node started. Each JSON entry is a pair of that same relative time and the full ROS message.
-
-### Example output
-
-Two consecutive real samples recorded by this rig in our perception tank are included in [`example_output/0046/`](example_output/0046/) and [`example_output/0047/`](example_output/0047/) (~10 s apart across a light-level step, from 11.92 lux to 14.21 lux). When running this system, the output written to your configured dataset path will follow this exact structure and file format:
-
-- Optical camera image: [`optical_0046_459.6143567562103.png`](example_output/0046/optical_0046_459.6143567562103.png)
-- Raw sonar point cloud (`N × 4` float array): [`sonar_0046_459.98916721343994.npz`](example_output/0046/sonar_0046_459.98916721343994.npz)
-- Rendered sonar fan preview: [`sonar_0046_459.98916721343994.png`](example_output/0046/sonar_0046_459.98916721343994.png)
-- Environmental sensor readings (`lux`, `spectral`, `turbidity`, `temperature`, `conductivity`, `sound_speed`): [`env_0046.json`](example_output/0046/env_0046.json)
-
-| Optical frame (`0046`) | Sonar preview (`0046`) |
-|---|---|
-| ![Optical example 0046](example_output/0046/optical_0046_459.6143567562103.png) | ![Sonar example 0046](example_output/0046/sonar_0046_459.98916721343994.png) |
+`<t_cam>` and `<t_son>` are seconds since the `reader` node started. Each JSON entry is a pair of that same relative time and the full ROS message. See [Example output](#example-output) at the top of this README for two complete sample folders (`0046` and `0047`) recorded by the rig.
 
 ## Serial protocol
 
